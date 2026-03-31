@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>التحقق من الرمز - الملكي</title>
+    <link rel="stylesheet" href="verify.css" />
+  </head>
+  <body>
+    <div class="forgot-container">
+      <form id="otp-form" action="success.html">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
+          class="logo"
+          alt="Real Madrid Logo"
+        />
+
+        <h1>تحقق من الرمز</h1>
+        <p>أدخل الرمز المكون من 6 أرقام المرسل إلى بريدك الإلكتروني.</p>
+
+        <div class="code-inputs" id="inputs-container">
+          <input type="text" maxlength="1" inputmode="numeric" required />
+          <input type="text" maxlength="1" inputmode="numeric" required />
+          <input type="text" maxlength="1" inputmode="numeric" required />
+          <input type="text" maxlength="1" inputmode="numeric" required />
+          <input type="text" maxlength="1" inputmode="numeric" required />
+          <input type="text" maxlength="1" inputmode="numeric" required />
+        </div>
+
+        <button type="submit" class="main-btn">تأكيد الرمز</button>
+
+        <div class="resend-container">
+          لم يصلك الرمز؟ <a href="#" class="resend-link">إعادة إرسال</a>
+        </div>
+
+        <a href="forgot.html" class="back-link"
+          >الرجوع لتعديل البريد</a
+        >
+      </form>
+    </div>
+
+    <script src="verify.js"></script>
+  </body>
+</html>

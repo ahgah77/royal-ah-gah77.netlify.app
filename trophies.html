@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خزانة الملوك | ريال مدريد</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="trophies.css" />
+  </head>
+  <body>
+    <nav class="royal-header">
+      <div class="menu-trigger" id="openMenu">
+        <i class="fa-solid fa-grip"></i>
+      </div>
+
+      <ul class="internal-nav">
+        <li><a href="#hero">القمة</a></li>
+        <li><a href="#trophy-numbers">الأرقام</a></li>
+        <li><a href="#trophy-display">المعرض</a></li>
+        <li><a href="#legendary-finals">أعظم النهائيات</a></li>
+        <li><a href="#fot">تواصل معنا</a></li>
+      </ul>
+
+      <div class="header-left">
+        <span class="logo-text">ريال مدريد</span>
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
+          class="mini-logo"
+          alt="Logo"
+        />
+      </div>
+    </nav>
+
+    <div class="side-panel" id="sidePanel">
+      <div class="panel-header">
+        <h3 class="gold-text">بوابة الملكي</h3>
+        <i class="fa-solid fa-xmark close-btn" id="closeMenu"></i>
+      </div>
+      <ul class="external-links">
+        <li>
+          <a href="home.html"
+            ><i class="fa-solid fa-house-chimney"></i> الرئيسية</a
+          >
+        </li>
+        <li>
+          <a href="squad.html"
+            ><i class="fa-solid fa-users-rectangle"></i> الكتيبة</a
+          >
+        </li>
+        <li>
+          <a href="matches.html"
+            ><i class="fa-solid fa-calendar-days"></i> المباريات</a
+          >
+        </li>
+        <li>
+          <a href="stadium.html"
+            ><i class="fa-solid fa-landmark-flag"></i> البرنابيو</a
+          >
+        </li>
+        <li>
+          <a href="trophies.html"
+            ><i class="fa-solid fa-trophy"></i> خزانة الكؤوس</a
+          >
+        </li>
+        <li>
+          <a href="transfers.html"
+            ><i class="fa-solid fa-handshake-angle"></i> سوق الانتقالات</a
+          >
+        </li>
+        <li>
+          <a href="news.html"
+            ><i class="fa-solid fa-clapperboard"></i> المركز الإعلامي</a
+          >
+        </li>
+        <li>
+          <a href="madridista.html"
+            ><i class="fa-solid fa-crown"></i> عضوية مدريديستا</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <section id="hero" class="trophy-hero">
+      <div class="hero-content reveal">
+        <div class="floating-crown">
+          <i class="fa-solid fa-trophy gold-icon-hero"></i>
+        </div>
+        <h1 class="main-royal-title">
+          خزانة <span class="gold-text-liquid">المجاد</span>
+        </h1>
+        <p class="hero-sub">الارض التي لاتمل من معانقة الذهب</p>
+      </div>
+    </section>
+
+    <section id="trophy-numbers" class="numbers-section reveal">
+      <div class="royal-container">
+        <h2 class="section-label">
+          الأرشيف <span class="gold-text">الرقمي</span>
+        </h2>
+
+        <div class="stats-grid">
+          <div class="stat-card special-card">
+            <i class="fa-solid fa-crown stat-icon"></i>
+            <span class="stat-number" data-target="1">0</span>
+            <p>نادي القرن العشرين</p>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-trophy stat-icon"></i>
+            <span class="stat-number" data-target="15">0</span>
+            <p>دوري أبطال أوروبا</p>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-shield-halved stat-icon"></i>
+            <span class="stat-number" data-target="36">0</span>
+            <p>الدوري الإسباني</p>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-trophy stat-icon"></i>
+            <span class="stat-number" data-target="20">0</span>
+            <p>كأس ملك إسبانيا</p>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-earth-americas stat-icon"></i>
+            <span class="stat-number" data-target="5">0</span>
+            <p>كأس العالم للأندية</p>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-medal stat-icon"></i>
+            <span class="stat-number" data-target="6">0</span>
+            <p>السوبر الأوروبي</p>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-award stat-icon"></i>
+            <span class="stat-number" data-target="13">0</span>
+            <p>السوبر الإسباني</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trophy-display" class="display-section reveal">
+      <div class="royal-container">
+        <h2 class="section-label">
+          معرض <span class="gold-text">الألقاب</span>
+        </h2>
+
+        <div class="trophy-cards-grid">
+          <a href="trophies2.html?id=1" class="trophy-card-link" id="1">
+            <div class="royal-trophy-card">
+              <div class="card-img-box">
+                <img
+                  src="1.png"
+                  alt="Club of the Century"
+                  style="
+                    filter: grayscale(100%) sepia(100%) hue-rotate(5deg)
+                      saturate(200%);
+                  "
+                />
+              </div>
+              <div class="card-info-box">
+                <h3>جائزة نادي القرن</h3>
+                <p>الفوز 1 مرة (استثنائي)</p>
+              </div>
+              <div class="card-overlay">
+                <span>انقر للتفاصيل</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="trophies2.html?id=15" class="trophy-card-link" id="15">
+            <div class="royal-trophy-card">
+              <div class="card-img-box">
+                <img src="15.png" alt="UCL" />
+              </div>
+              <div class="card-info-box">
+                <h3>دوري أبطال أوروبا</h3>
+                <p>الفوز 15 مرة</p>
+              </div>
+              <div class="card-overlay">
+                <span>انقر للتفاصيل</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="trophies2.html?id=36" class="trophy-card-link" id="36">
+            <div class="royal-trophy-card">
+              <div class="card-img-box">
+                <img src="36.png" alt="La Liga" />
+              </div>
+              <div class="card-info-box">
+                <h3>الدوري الإسباني</h3>
+                <p>الفوز 36 مرة</p>
+              </div>
+              <div class="card-overlay">
+                <span>انقر للتفاصيل</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="trophies2.html?id=20" class="trophy-card-link" id="20">
+            <div class="royal-trophy-card">
+              <div class="card-img-box">
+                <img src="20.png" alt="Copa del Rey" />
+              </div>
+              <div class="card-info-box">
+                <h3>كأس ملك إسبانيا</h3>
+                <p>الفوز 20 مرة</p>
+              </div>
+              <div class="card-overlay">
+                <span>انقر للتفاصيل</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="trophies2.html?id=5" class="trophy-card-link" id="5">
+            <div class="royal-trophy-card">
+              <div class="card-img-box">
+                <img src="5.png" alt="CWC" />
+              </div>
+              <div class="card-info-box">
+                <h3>كأس العالم للأندية</h3>
+                <p>الفوز 5 مرات</p>
+              </div>
+              <div class="card-overlay">
+                <span>انقر للتفاصيل</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="trophies2.html?id=6" class="trophy-card-link" id="6">
+            <div class="royal-trophy-card">
+              <div class="card-img-box">
+                <img src="6.png" alt="UEFA Super Cup" />
+              </div>
+              <div class="card-info-box">
+                <h3>السوبر الأوروبي</h3>
+                <p>الفوز 6 مرات</p>
+              </div>
+              <div class="card-overlay">
+                <span>انقر للتفاصيل</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="trophies2.html?id=13" class="trophy-card-link" id="13">
+            <div class="royal-trophy-card">
+              <div class="card-img-box">
+                <img src="133.png" alt="Supercopa" />
+              </div>
+              <div class="card-info-box">
+                <h3>السوبر الإسباني</h3>
+                <p>الفوز 13 مرة</p>
+              </div>
+              <div class="card-overlay">
+                <span>انقر للتفاصيل</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="legendary-finals" class="content-section reveal">
+      <div class="royal-container">
+        <h2 class="section-label">
+          أعظم <span class="gold-text">النهائيات</span>
+        </h2>
+
+        <div class="eng-row reveal">
+          <div class="eng-media">
+            <video autoplay muted loop playsinline class="moment-video">
+              <source src="./video/sr.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="eng-text">
+            <h2 class="gold-text">نهائي "العاشرة" 2014</h2>
+            <p>
+              ​"عندما ظن الجميع أنها النهاية، ارتقى القيصر ليخبر العالم أن ريال
+              مدريد لا يعرف المستحيل. رأسية أعادت الهيبة لعرش أوروبا."
+            </p>
+          </div>
+        </div>
+
+        <div class="eng-row reveal">
+          <div class="eng-media fix-black-bars">
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              class="moment-video zoom-video"
+            >
+              <source src="./video/z.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="eng-text">
+            <h2 class="gold-text">نهائي "التاسعة" 2002</h2>
+            <p>
+              "سقطت الكرة من السماء، فاستقبلها زيدان بقدمٍ من ذهب. لم يكن مجرد
+              هدف، بل كان لوحة فنية خلدت مئوية الملك بلقبه التاسع."
+            </p>
+          </div>
+        </div>
+
+        <div class="eng-row reveal">
+          <div class="eng-media fix-black-bars">
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              class="moment-video zoom-video"
+            >
+              <source src="./video/g.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="eng-text">
+            <h2 class="gold-text">نهائي "الثالثة عشر" 2018</h2>
+            <p>
+              "دخل بيل ليصنع المعجزة؛ مقصية خرافية تحدت قوانين الفيزياء، ليعلن
+              هيمنة مدريد المطلقة بثلاثية أوروبية متتالية لم ولن تتكرر."
+            </p>
+          </div>
+        </div>
+
+        <div class="eng-row reveal">
+          <div class="eng-media">
+            <video autoplay muted loop playsinline class="moment-video">
+              <source src="./video/v.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="eng-text">
+            <h2 class="gold-text">نهائي "الرابعة عشر" 2022</h2>
+            <p>
+              "طريقٌ عُبِّد بالريمونتادا وانتهى بصمودٍ أسطوري. فينيسيوس ينهي
+              القصة وكورتوا يحرس التاريخ، ليبقى التاج في مكانه الوحيد.. مدريد."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="fot" class="royal-footer-v2">
+      <div class="footer-main-row">
+        <div class="footer-brand">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
+            class="footer-crest"
+            alt="Real Madrid"
+          />
+          <div class="brand-text">
+            <h2 class="gold-text">نادي ريال مدريد</h2>
+            <p>نادي القرن وموطن الأمجاد التاريخية</p>
+          </div>
+        </div>
+
+        <div class="footer-social-hub">
+          <h4 class="hub-title">كن على اتصال</h4>
+          <div class="social-circles">
+            <a href="https://t.me/ah_gah777" title="تليجرام"
+              ><i class="fa-brands fa-telegram"></i
+            ></a>
+            <a href="https://wa.me/967770850890" title="واتساب"
+              ><i class="fa-brands fa-whatsapp"></i
+            ></a>
+            <a href="https://www.instagram.com/ah_gah77" title="إنستغرام"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a href="https://www.facebook.com/share/1B8xeynArr/" title="فيسبوك"
+              ><i class="fa-brands fa-facebook-f"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="footer-developer">
+          <span class="dev-label">تم التصميم بواسطة</span>
+          <h3 class="dev-name">AHMED <span class="gold-text">GAHZER</span></h3>
+          <div class="dev-contact">
+            <a href="mailto:ahmadgahzer@gmail.com" class="email-link">
+              <i class="fa-solid fa-envelope"></i> ahmadgahzer@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-copyright">
+        <p>© 2026 جميع الحقوق محفوظة لقلعة الملكي</p>
+      </div>
+    </footer>
+
+    <script src="trophies.js"></script>
+  </body>
+</html>

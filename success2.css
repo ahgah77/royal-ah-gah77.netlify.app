@@ -1,0 +1,158 @@
+/* =========================================
+   1. الإعدادات الأساسية والخطوط 
+   (تهيئ الصفحة وتحدد المظهر العام)
+========================================= */
+
+/* استدعاء خط "Cairo" لدعم اللغة العربية بشكل ملكي احترافي */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap");
+
+/* تصفير الهوامش وتطبيق الخط العربي على جميع عناصر الصفحة */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Cairo", sans-serif;
+}
+
+/* تنسيق جسم الصفحة: تحديد لون الخلفية الهادئ وتوسيط محتوى النجاح */
+body {
+  background-color: #f4f4f4; /* خلفية هادئة لبروز اللون الأبيض والذهبي */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* =========================================
+   2. الحاوية الرئيسية (Success Container)
+   (الصندوق الأبيض وحركة ظهوره من الأسفل)
+========================================= */
+
+/* تنسيق الحاوية البيضاء: الحواف الدائرية، الظل الناعم، وأنيميشن الظهور (slideUp) */
+.success-container {
+  background-color: #ffffff;
+  padding: 45px 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  animation: slideUp 0.6s ease-out forwards; /* حركة الظهور التدريجي للأعلى */
+}
+
+/* =========================================
+   3. أنيميشن علامة الصح الفخمة (Checkmark SVG)
+   (تنسيق الرسم المتجهي وحركاته الانسيابية)
+========================================= */
+
+/* حاوية علامة الصح لضمان توسيطها تماماً داخل الصندوق */
+.checkmark-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+/* تنسيق شكل علامة الصح (الدائرة واللون) وتحديد سمك الخط */
+.checkmark {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 3;
+  stroke: #c5a059; /* لون ذهبي */
+  stroke-miterlimit: 10;
+  animation: scale 0.3s ease-in-out 0.8s both; /* حركة تكبير بسيطة */
+}
+
+/* تنسيق الدائرة المحيطة بالعلامة وتأثير رسمها التدريجي */
+.checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 3;
+  stroke: #c5a059;
+  fill: none;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+/* تنسيق خط "الصح" الداخلي وتأثير رسمه بعد الدائرة مباشرة */
+.checkmark-check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.7s forwards;
+}
+
+/* =========================================
+   4. النصوص والعناوين (Typography)
+   (العنوان والفقرة التوضيحية)
+========================================= */
+
+/* تنسيق عنوان "تم النجاح" باللون الذهبي الملكي */
+h1 {
+  color: #b38728;
+  font-size: 22px;
+  margin-top: 20px;
+}
+
+/* تنسيق النص الوصفي تحت العنوان بمسافات مريحة للقراءة */
+p {
+  color: #666;
+  font-size: 14px;
+  margin: 15px 0 30px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   5. الأزرار والحركات النهائية (Buttons & Keyframes)
+   (تنسيق زر المتابعة وتعريف حركات الأنيميشن)
+========================================= */
+
+/* تنسيق الزر الرئيسي الملكي: حواف انسيابية، لون ذهبي، وتأثير التمرير (Hover) */
+.main-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #b38728;
+  border-radius: 50px 30px; /* تصميم الحواف الخاص بملك الحسابات */
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* تأثير ارتفاع الزر وتغيير درجته عند مرور الماوس */
+.main-btn:hover {
+  background-color: #a68543;
+  transform: translateY(-4px);
+}
+
+/* أنيميشن رسم الخطوط (تُستخدم للدائرة وعلامة الصح) */
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* أنيميشن التكبير والنبض للعلامة */
+@keyframes scale {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+
+/* أنيميشن ظهور الحاوية من الأسفل بوضوح تدريجي */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,532 @@
+/* =========================================
+   1. الإعدادات الأساسية لملف التصميم 
+   (هنا تجد الخصائص العامة التي تتطبق على كل الصفحة)
+========================================= */
+
+/* استدعاء خط "Cairo" من جوجل فونتس لدعم العربية بشكل احترافي */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap");
+
+/* تطبيق إعدادات التصفير الافتراضية وتوحيد نوع الخط لجميع عناصر الصفحة */
+* {
+  box-sizing: border-box;
+  font-family: "Cairo", sans-serif;
+}
+
+/* إعدادات جسم الصفحة: تحديد لون الخلفية، التوسيط، وتحديد الاتجاه من اليسار لليمين للحفاظ على حركة العناصر */
+body {
+  background: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  direction: ltr; /* مهم جداً للحفاظ على اتجاه الحركة مثل الفيديو */
+}
+
+/* =========================================
+   2. الحاوية الرئيسية للنماذج (Container)
+   (هذا الصندوق الأبيض الكبير الذي يضم كل شيء)
+========================================= */
+
+/* الحاوية الرئيسية التي تضم جميع النماذج، تتميز بخلفية بيضاء، حواف دائرية، وظل خفيف */
+.container {
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  width: 850px;
+  max-width: 100%;
+  min-height: 520px;
+}
+
+/* =========================================
+   3. تخطيط النماذج والنصوص الأساسية
+   (تنسيقات الخطوط، الروابط، والعناوين داخل الفورم)
+========================================= */
+
+/* تنسيق النماذج: جعل المحتوى في المنتصف وتعديل اتجاه النص ليكون من اليمين لليسار (عربي) */
+form {
+  background-color: #ffffff;
+  border: 3px solid #ffffff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 50px;
+  height: 100%;
+  text-align: center;
+  direction: rtl; /* إعادة النصوص للغة العربية */
+}
+
+/* تنسيق العناوين الرئيسية (مثل: إنشاء حساب، تسجيل الدخول) باللون الذهبي مع ظل نصي */
+h1 {
+  font-weight: bold;
+  margin: 0 0 10px;
+  color: #b38728;
+  text-shadow: 1px 0px 5px #b38728;
+  letter-spacing: 1px;
+}
+
+/* تنسيق الفقرات النصية العادية لضمان وضوح القراءة بمسافات مريحة */
+p {
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0.5px;
+  margin: 20px 0 30px;
+}
+
+/* تنسيق النصوص التوضيحية الصغيرة (مثل: أو استخدم بريدك للتسجيل) باللون الرمادي */
+span {
+  font-size: 13px;
+  color: #777777;
+  margin-bottom: 15px;
+}
+
+/* تنسيق الفقرات داخل العناصر المضمنة لتبدو شفافة مع ظل خفيف (إن وجدت) */
+span p {
+  font-size: 13px;
+  color: #e0e0e0;
+  margin-bottom: 15px;
+  opacity: 0.8;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* تنسيق الروابط العامة (العادية) وإزالة الخط السفلي منها */
+a {
+  color: #333;
+  font-size: 14px;
+  text-decoration: none;
+  margin: 15px 0;
+}
+
+/* تنسيق رابط "نسيت كلمة المرور؟" بلون رمادي وحجم خط صغير */
+a.forgot {
+  color: #888;
+  font-size: 13px;
+  text-decoration: none;
+  margin: 15px 0;
+  transition: 0.3;
+}
+
+/* تأثير تمرير الماوس (Hover) على رابط "نسيت كلمة المرور؟" ليتحول للون الذهبي المتوهج */
+a.forgot:hover {
+  color: #d4af37;
+  text-shadow: 0 0 5px rgba(212, 175, 55, 0.6);
+}
+
+/* =========================================
+   4. أيقونات التواصل الاجتماعي (Social Icons)
+   (تنسيقات الدوائر وحركتها عند تمرير الماوس)
+========================================= */
+
+/* الحاوية التي تضم أيقونات تسجيل الدخول عبر (أبل، جوجل، فيسبوك) وتوسيطها أفقياً وعمودياً */
+.social-container {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center; /* التوسط الأفقي */
+  align-items: center; /* التوسط العمودي */
+  gap: 15px;
+  width: 100%;
+}
+
+/* تنسيق الدائرة المحيطة بكل أيقونة تواصل اجتماعي (شكلها وحجمها وخلفيتها) */
+.social-container a.social {
+  border: 1px solid #eeeeee;
+  border-radius: 50%;
+  display: flex; /* لسنترة الأيقونة داخل الدائرة */
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  background-color: #f5f5f5;
+  transition: 0.4s all ease;
+  text-decoration: none;
+}
+
+/* تنسيق الأيقونة نفسها (حجمها ولونها الافتراضي الداكن قبل التمرير) */
+.social-container a.social i {
+  font-size: 20px;
+  color: #333; /* لون داكن جداً في البداية */
+  transition: 0.4s all ease;
+}
+
+/* تأثير توهج أيقونة أبل باللون الأبيض الفضي عند التمرير عليها بالماوس */
+.social-container a.social:hover i.fa-apple {
+  color: #111;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+}
+
+/* تأثير توهج أيقونة جوجل بألوانها (أحمر) عند التمرير عليها بالماوس */
+.social-container a.social:hover i.fa-google {
+  color: #ea4335;
+  filter: drop-shadow(0 0 8px rgba(234, 67, 53, 0.8));
+}
+
+/* تأثير توهج أيقونة فيسبوك باللون الأزرق عند التمرير عليها بالماوس */
+.social-container a.social:hover i.fa-facebook-f {
+  color: #1877f2;
+  filter: drop-shadow(0 0 8px rgba(24, 119, 242, 0.8));
+}
+
+/* تأثير حركة وارتفاع زر أبل للأعلى قليلاً مع تغيير لون الإطار عند اللمس */
+.social-container-apple a.social:hover {
+  background-color: #f5f5f5;
+  border-color: #111; /* لمسة ذهبية للإطار عند اللمس */
+  transform: translateY(-5px);
+}
+
+/* تأثير حركة وارتفاع زر جوجل للأعلى قليلاً مع تغيير لون الإطار عند اللمس */
+.social-container-google a.social:hover {
+  background-color: #f5f5f5;
+  border-color: #ea4335; /* لمسة ذهبية للإطار عند اللمس */
+  transform: translateY(-5px);
+}
+
+/* تأثير حركة وارتفاع زر فيسبوك للأعلى قليلاً مع تغيير لون الإطار عند اللمس */
+.social-container-facebook a.social:hover {
+  background-color: #f5f5f5;
+  border-color: #1877f2; /* لمسة ذهبية للإطار عند اللمس */
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   5. حقول الإدخال (Inputs & Labels)
+   (تنسيق حقول النص، الباسورد، وحركة الكلمة التي ترتفع للأعلى)
+========================================= */
+
+/* حاوية كل حقل إدخال (الاسم، الإيميل، الباسورد) لضبط المسافات بينها */
+.input-group {
+  position: relative;
+  width: 100%;
+  margin: 10px 0; /* هذه المسافة بين الحقول، يمكنك تعديلها حسب حاجتك */
+  border-radius: 50%;
+}
+
+/* تنسيق حقل الإدخال نفسه: خلفية شفافة، حواف دائرية، ولون نص ذهبي ملكي */
+.input-group input {
+  width: 100%;
+  padding: 8px 10px; /* نفس مقاساتك الأصلية */
+  background: transparent !important;
+  border: 2px solid #e0e0e0; /* الإطار الافتراضي */
+  border-radius: 50px 30px;
+  color: #c5a059;
+  caret-color: #c5a059;
+  font-weight: bold;
+  outline: none;
+  text-align: right;
+  transition: 0.3s ease;
+}
+
+/* تنسيق النص التوضيحي (Placeholder) ليكون داخل الحقل بشكل مبدئي وبخلفية تقطع الإطار */
+.input-group label {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  pointer-events: none;
+  transition: 0.4s ease-out;
+  background-color: #ffffff; /* هام: يجب أن يكون نفس لون خلفية الفورم ليقطع الخط */
+  padding: 0 5px; /* يعطي مساحة صغيرة لقطع الإطار */
+}
+
+/* حركة النص التوضيحي: يرتفع للأعلى ويصغر حجمه ويصبح ذهبياً عند الكتابة أو التركيز على الحقل */
+.input-group input:focus + label,
+.input-group input:valid + label {
+  top: 0;
+  font-size: 11px;
+  color: #c5a059; /* ذهبي ملكي */
+  transform: translateY(-50%); /* يجعله يتوسط الخط العلوي بالظبط */
+}
+
+/* تغيير لون إطار حقل الإدخال ليصبح ذهبياً عند النقر عليه (التركيز) */
+.input-group input:focus {
+  border-color: #c5a059 !important;
+}
+
+/* =========================================
+   6. الأزرار (Buttons)
+   (أزرار تسجيل الدخول، إنشاء الحساب، والأزرار الشفافة)
+========================================= */
+
+/* التنسيق العام لجميع الأزرار: حواف دائرية، لون ذهبي، وخط عريض مع مسافات */
+button {
+  border-radius: 50px 30px;
+  border: 1px solid #b38728;
+  background-color: #b38728;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 12px 45px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 80ms ease-in;
+  margin-top: 15px;
+}
+
+/* تنسيق الأزرار الرئيسية (دخول، إنشاء حساب) مع إضافة ظل ذهبي للفخامة */
+.main-btn {
+  border-radius: 50px 30px;
+  border: none;
+  background-color: #b38728;
+  color: #ffffff;
+  box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4);
+  font-size: 15px;
+  font-weight: bold;
+  padding: 12px 45px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: transform 80ms ease-in;
+}
+
+/* تأثير التركيز (Focus) على الزر الرئيسي لزيادة سطوع اللون وتوسيع الظل */
+.main-btn:focus {
+  background: #b8860b;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+/* تأثير ضغط الزر بالماوس (يصغر حجمه قليلاً ليعطي إحساساً بالنقر الواقعي) */
+button:active {
+  transform: scale(0.95);
+}
+
+/* إزالة الإطار الافتراضي للمتصفح عند التركيز على أي زر لتجنب التشوه البصري */
+button:focus {
+  outline: none;
+}
+
+/* تنسيق الزر الشفاف الموجود داخل المربع الأزرق/الذهبي المتحرك (بدون خلفية) */
+button.ghost {
+  background-color: transparent;
+  border-color: #ffffff;
+}
+
+/* =========================================
+   7. حاويات النماذج (Containers Position)
+   (موضع وحجم نماذج الدخول والتسجيل)
+========================================= */
+
+/* الحاوية التي تحمل نموذج التسجيل ونموذج الدخول (تتحكم في موضعهم وسرعة التبديل) */
+.form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+}
+
+/* موضع نموذج تسجيل الدخول (يكون في اليسار وظاهر افتراضياً فوق العناصر الأخرى) */
+.sign-in-container {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+}
+
+/* موضع نموذج إنشاء الحساب (يكون في اليسار أيضاً ولكنه مخفي افتراضياً وخلف الدخول) */
+.sign-up-container {
+  left: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+}
+
+/* =========================================
+   8. الغطاء المتحرك (Overlay Box)
+   (المربع الذهبي الذي يتحرك يميناً ويساراً ويغطي النماذج)
+========================================= */
+
+/* حاوية الغطاء (المربع الملون) الذي يتحرك، وموقعه الافتراضي في النصف الأيمن */
+.overlay-container {
+  position: absolute;
+  top: 0;
+  left: 50%; /* موقعه الافتراضي في اليمين */
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+}
+
+/* الغطاء الملون نفسه (المربع الذهبي) وتحديد خلفيته، ظله الداخلي، والتأثير الحركي الخاص به */
+.overlay {
+  background: #b38728;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+/* اللوحات الموجودة داخل المربع الملون (يمين ويسار) التي تحتوي على النصوص والصور والأزرار */
+.overlay-panel {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 40px;
+  text-align: center;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transition: transform 0.6s ease-in-out;
+  direction: rtl; /* النص داخل المربع الأزرق باللغة العربية */
+}
+
+/* تنسيق العناوين داخل المربع الملون لتكون باللون الأبيض مع ظل داكن لإبرازها */
+.overlay-panel h1 {
+  color: #ffffff;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* تنسيق النصوص الوصفية العادية داخل المربع الملون */
+.overlay-panel p {
+  color: #ffffff;
+  font-weight: 400;
+}
+
+/* اللوحة اليسرى داخل المربع الملون (تكون مزاحة لليسار قليلاً في البداية) */
+.overlay-left {
+  transform: translateX(-20%);
+}
+
+/* اللوحة اليمنى داخل المربع الملون (تكون ظاهرة في مكانها الطبيعي في البداية) */
+.overlay-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+/* تنسيق صورة الشعار (لوجو ريال مدريد) الموجودة داخل المربع الملون */
+.logo {
+  width: 80px;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   9. تفاعلات الحركة عند الضغط (Active States)
+   (الأكواد التي تنفذ الأنيميشن عند إضافة كلاس right-panel-active)
+========================================= */
+
+/* إزاحة نموذج تسجيل الدخول لليمين عند تفعيل حركة إنشاء حساب (لكي يختفي) */
+.container.right-panel-active .sign-in-container {
+  transform: translateX(100%);
+}
+
+/* إظهار نموذج إنشاء الحساب وإزاحته لليمين ليكون مرئياً وتفعيل أنيميشن الظهور التدريجي */
+.container.right-panel-active .sign-up-container {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  animation: show 0.6s;
+}
+
+/* تحريك حاوية الغطاء بالكامل (المربع الملون) لليسار لكشف نموذج إنشاء الحساب */
+.container.right-panel-active .overlay-container {
+  transform: translateX(-100%); /* يتحرك لليسار عند الضغط */
+}
+
+/* تحريك الغطاء الداخلي لضبط موقعه العكسي أثناء الحركة لضمان سلاسة التأثير */
+.container.right-panel-active .overlay {
+  transform: translateX(50%);
+}
+
+/* إظهار اللوحة اليسرى (مرحباً بك مجدداً) وإعادتها لموقعها الطبيعي 0 */
+.container.right-panel-active .overlay-left {
+  transform: translateX(0);
+}
+
+/* إزاحة اللوحة اليمنى (أهلاً بك!) لليمين لإخفائها أثناء تحرك المربع لليسار */
+.container.right-panel-active .overlay-right {
+  transform: translateX(20%);
+}
+
+/* أنيميشن مخصص للتحكم في شفافية وظهور نموذج إنشاء الحساب ببطء واحترافية */
+@keyframes show {
+  0%,
+  49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+  50%,
+  100% {
+    opacity: 1;
+    z-index: 5;
+  }
+}
+
+/* =========================================
+   10. نافذة الترحيب المنبثقة (Welcome Modal)
+   (تصميم رسائل الترحيب بعد الدخول أو تغيير الباسورد)
+========================================= */
+
+/* خلفية نافذة الترحيب: تغطي الشاشة بالكامل بلون داكن وشفاف مع تأثير التغبيش (Blur) للفخامة */
+#welcome-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* تعتيم الخلفية */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px); /* تغبيش الخلفية للفخامة */
+}
+
+/* صندوق رسالة الترحيب المنبثق نفسه: خلفية بيضاء، حواف دائرية، وخط ذهبي ملكي في الأعلى */
+.welcome-modal {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 350px;
+  border-top: 6px solid #b38728; /* خط ذهبي ملكي علوي */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* تنسيق عنوان رسالة الترحيب (مثلاً: أهلاً بك يا ملكي) ليكون باللون الذهبي */
+.welcome-modal h2 {
+  color: #b38728;
+  margin-bottom: 10px;
+}
+
+/* تنسيق نص رسالة الترحيب التفصيلي ليكون بلون رمادي مريح للعين مع تباعد الأسطر */
+.welcome-modal p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* تنسيق زر "ابدأ الآن" داخل رسالة الترحيب ليطابق الهوية الذهبية للموقع */
+.welcome-modal button {
+  background: #b38728;
+  color: white;
+  border: none;
+  padding: 12px 0;
+  width: 100%;
+  border-radius: 50px 30px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+/* أنيميشن لظهور رسالة الترحيب المنبثقة: تبدأ صغيرة وشفافة ثم تكبر لتظهر بشكل بارز (Pop) */
+@keyframes popIn {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

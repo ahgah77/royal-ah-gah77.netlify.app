@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بيانات العضو | ريال مدريد</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="squad2.css" />
+  </head>
+  <body>
+    <div class="profile-container">
+      <a href="squad.html" class="back-btn"
+        ><i class="fa-solid fa-chevron-right"></i> العودة للكتيبة</a
+      >
+
+      <div class="main-profile-card">
+        <div class="player-number" id="p-number">--</div>
+
+        <div class="profile-header">
+          <div class="image-box">
+            <img id="p-img" src="" alt="" class="hero-image" />
+          </div>
+
+          <div class="name-box">
+            <h1 id="p-name" class="gold-gradient">جارٍ التحميل...</h1>
+            <h3 id="p-role">المركز</h3>
+          </div>
+        </div>
+
+        <div class="data-grid">
+          <div class="data-box">
+            <span>العمر</span>
+            <p id="p-age">-</p>
+          </div>
+          <div class="data-box">
+            <span>المنتخب</span>
+            <p class="nation-info">
+              <img
+                id="p-flag"
+                src=""
+                alt=""
+                style="
+                  width: 35px;
+                  height: auto;
+                  display: none;
+                  vertical-align: middle;
+                  margin-left: 8px;
+                "
+              />
+              <span id="p-nation" class="nation">-</span>
+            </p>
+          </div>
+          <div class="data-box">
+            <span>الوزن / الطول</span>
+            <p id="p-weight">-</p>
+          </div>
+          <div class="data-box">
+            <span>القدم القوية</span>
+            <p id="p-foot">-</p>
+          </div>
+        </div>
+
+        <div class="bio-section">
+          <h4>
+            <i class="fa-solid fa-crown" style="color: var(--gold)"></i> مسيرة
+            المجد
+          </h4>
+          <p id="p-bio"></p>
+        </div>
+
+        <div class="performance-section">
+          <h4>
+            <i class="fa-solid fa-chart-line" style="color: var(--gold)"></i>
+            تقييم الأداء
+          </h4>
+          <div class="skills-grid" id="player-skills">
+            <div class="skill-item">
+              <span>السرعة</span>
+              <div class="skill-bar">
+                <div class="fill" id="fill-pace"></div>
+                <span class="skill-val" id="val-pace"></span>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span>التسديد</span>
+              <div class="skill-bar">
+                <div class="fill" id="fill-shoot"></div>
+                <span class="skill-val" id="val-shoot"></span>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span>التمرير</span>
+              <div class="skill-bar">
+                <div class="fill" id="fill-pass"></div>
+                <span class="skill-val" id="val-pass"></span>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span>المراوغة</span>
+              <div class="skill-bar">
+                <div class="fill" id="fill-dribble"></div>
+                <span class="skill-val" id="val-dribble"></span>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span>الدفاع</span>
+              <div class="skill-bar">
+                <div class="fill" id="fill-defend"></div>
+                <span class="skill-val" id="val-defend"></span>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span>البدني</span>
+              <div class="skill-bar">
+                <div class="fill" id="fill-physical"></div>
+                <span class="skill-val" id="val-physical"></span>
+              </div>
+            </div>
+          </div>
+          <div class="skills-grid" id="coach-skills" style="display: none">
+            <div class="skill-item">
+              <span>التكتيك الدقيق</span>
+              <div class="skill-bar">
+                <div class="fill" id="fill-tactic"></div>
+                <span class="skill-val" id="val-tactic"></span>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span>القيادة الذهنية</span>
+              <div class="skill-bar">
+                <div class="fill" id="fill-leadership"></div>
+                <span class="skill-val" id="val-leadership"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="squad2.js"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تحديث الحساب الملكي</title>
+    <link rel="stylesheet" href="verify2.css" />
+  </head>
+  <body>
+    <div class="container">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
+        class="logo"
+      />
+
+      <div id="otp-section">
+        <h1>رمز التحقق</h1>
+        <p>أدخل الرمز الملكي المكون من 6 أرقام</p>
+        <div class="code-inputs">
+          <input type="text" maxlength="1" inputmode="numeric" />
+          <input type="text" maxlength="1" inputmode="numeric" />
+          <input type="text" maxlength="1" inputmode="numeric" />
+          <input type="text" maxlength="1" inputmode="numeric" />
+          <input type="text" maxlength="1" inputmode="numeric" />
+          <input type="text" maxlength="1" inputmode="numeric" />
+        </div>
+        <button class="main-btn" id="verify-btn">تأكيد الرمز</button>
+      </div>
+
+      <div id="reset-section" style="display: none">
+        <div class="alert-gold">✓ تم تأكيد بريدك بنجاح</div>
+        <h1>كلمة مرور جديدة</h1>
+        <p>أدخل كلمة المرور الجديدة لعرشك الرقمي</p>
+        <div class="input-group">
+          <input type="password" id="new-pass" required />
+          <label>كلمة المرور الجديدة</label>
+        </div>
+        <div class="input-group">
+          <input type="password" id="confirm-pass" required />
+          <label>تأكيد كلمة المرور</label>
+        </div>
+        <button class="main-btn" id="save-btn">تحديث الآن</button>
+      </div>
+    </div>
+
+    <script src="verify2.js"></script>
+  </body>
+</html>

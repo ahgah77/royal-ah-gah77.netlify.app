@@ -1,0 +1,198 @@
+/* =========================================
+   1. الإعدادات الأساسية والخطوط
+   (تهيئ الصفحة وتحدد المظهر العام)
+========================================= */
+
+/* استدعاء خط "Cairo" لدعم اللغة العربية بشكل ملكي */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap");
+
+/* تصفير الهوامش وتوحيد الخط لكل عناصر الصفحة */
+* {
+  box-sizing: border-box;
+  font-family: "Cairo", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* تنسيق خلفية الصفحة وتوسيط المحتوى في الشاشة */
+body {
+  background: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+}
+
+/* =========================================
+   2. الحاوية الرئيسية (Container)
+   (الصندوق الذي يضم كل مراحل التحقق)
+========================================= */
+
+/* تنسيق الحاوية البيضاء: الظل، الحواف الدائرية، والعرض */
+.container {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+/* =========================================
+   3. العناصر المشتركة (Logo & Headers)
+   (الشعار والعناوين التي تظهر في الأعلى)
+========================================= */
+
+/* تنسيق شعار النادي الملكي في أعلى الصفحة */
+.logo {
+  width: 75px;
+  margin-bottom: 20px;
+}
+
+/* تنسيق العناوين الرئيسية باللون الذهبي */
+h1 {
+  color: #b38728;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+/* تنسيق النصوص الوصفية الرمادية تحت العناوين */
+p {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* =========================================
+   4. قسم رمز التحقق (OTP Section)
+   (تنسيق مربعات الأرقام الستة)
+========================================= */
+
+/* حاوية مربعات الإدخال الستة وضبط المسافات بينها */
+.code-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 30px;
+  direction: ltr; /* لضمان ترتيب الأرقام من اليسار لليمين */
+}
+
+/* تنسيق كل مربع إدخال رقم مفرد (الشكل والحواف) */
+.code-inputs input {
+  width: 42px;
+  height: 55px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  border: 2px solid #e0e0e0;
+  border-radius: 20px 10px;
+  color: #b38728;
+  outline: none;
+  transition: 0.3s;
+}
+
+/* تأثير التوهج الذهبي عند الضغط على مربع الرقم */
+.code-inputs input:focus {
+  border-color: #b38728;
+  box-shadow: 0 0 10px rgba(179, 135, 40, 0.2);
+}
+
+/* =========================================
+   5. قسم إعادة التعيين (Reset Section)
+   (التنبيه، الحقول، والحركة)
+========================================= */
+
+/* رسالة التنبيه الذهبية التي تظهر عند نجاح الكود */
+.alert-gold {
+  background: #fffdf5;
+  color: #b38728;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #b38728;
+  margin-bottom: 25px;
+  font-weight: bold;
+  font-size: 14px;
+  animation: fadeIn 0.5s ease;
+}
+
+/* حاوية حقل كلمة المرور لضبط تموضع النص التوضيحي */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+/* تنسيق حقل الإدخال (كلمة المرور) وتصميم الحواف الملكية */
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 50px 30px;
+  outline: none;
+  text-align: right;
+  color: #b38728;
+  font-weight: bold;
+}
+
+/* النص التوضيحي الذي يرتفع للأعلى عند الكتابة */
+.input-group label {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  transition: 0.4s;
+  background: white;
+  padding: 0 5px;
+  pointer-events: none;
+}
+
+/* حركة النص التوضيحي للأعلى عند التفاعل مع الحقل */
+.input-group input:focus + label,
+.input-group input:valid + label {
+  top: 0;
+  font-size: 11px;
+  color: #b38728;
+}
+
+/* تغيير لون الإطار للذهبي عند التركيز */
+.input-group input:focus {
+  border-color: #c5a059 !important;
+}
+
+/* =========================================
+   6. الأزرار والحركات (Buttons & Animations)
+   (الزر الرئيسي وأنيميشن الظهور)
+========================================= */
+
+/* التنسيق الموحد للأزرار الذهبية في الصفحة */
+.main-btn {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #b38728;
+  background: #b38728;
+  color: white;
+  border-radius: 50px 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* تأثير تمرير الماوس على الزر */
+.main-btn:hover {
+  background: #8a6d20;
+  transform: translateY(-2px);
+}
+
+/* أنيميشن fadeIn لجعل العناصر تظهر بنعومة من الأعلى */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

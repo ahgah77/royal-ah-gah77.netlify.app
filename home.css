@@ -1,0 +1,671 @@
+/* ==========================================================================
+   1. الإعدادات العامة والمتغيرات (General Settings)
+========================================================================== */
+/* استيراد خط "القاهرة" من خطوط جوجل */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap");
+/* استيراد الخط الجديد من جوجل */
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap");
+
+/* تعريف المتغيرات العامة للألوان وتأثيرات الانتقال */
+:root {
+  --royal-white: #ffffff;
+  --royal-gold: #c5a059;
+  --gold-grad: linear-gradient(135deg, #b38728, #b38728, #b38728);
+  --transition: all 1s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* إعادة ضبط الحواف والخطوط لجميع العناصر في الصفحة */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Cairo", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* التنسيقات الأساسية لجسم الصفحة وتحديد اتجاه النص */
+body {
+  opacity: 0;
+  background: #f2f2f2;
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. شاشة التحميل الافتتاحية (Loader) - أول عنصر في الـ Body
+========================================================================== */
+/* الحاوية الرئيسية المغطية للشاشة بالكامل أثناء التحميل */
+#loader-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f2f2f2;
+  background-image: linear-gradient(
+      135deg,
+      transparent 5%,
+      rgba(197, 160, 89, 0.2) 10%,
+      #c5a059 12%,
+      transparent 15%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 20%,
+      #d1d1d1 25%,
+      #bebebe 28%,
+      transparent 35%
+    ),
+    linear-gradient(
+      160deg,
+      transparent 70%,
+      #b38728 72%,
+      rgba(179, 135, 40, 0.3) 75%,
+      transparent 80%
+    );
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+/* كلاس التفعيل الذي يظهر شاشة التحميل */
+#loader-wrapper.active-loader {
+  display: flex !important;
+}
+
+/* كلاس تحريك شاشة التحميل للأعلى لإخفائها بعد الانتهاء */
+.loader-up {
+  transform: translateY(-100%);
+}
+
+/* حاوية المحتوى الداخلي (النص والخطوط) داخل شاشة التحميل */
+.loader-content {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5vmin;
+  width: fit-content;
+}
+
+/* التنسيق المشترك للخطوط التزيينية في اللودر */
+.line {
+  width: 100%;
+  height: clamp(2px,0.4vw,4px);
+  background: #b38728;
+}
+
+/* الخط التزييني العلوي وحركته */
+.top-line {
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: lineFromRight 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* النص الترحيبي الظاهر أثناء التحميل */
+.loader-text {
+  color: #1a1a1a;
+  font-size: clamp(1.8rem, 9vw, 6rem);
+  font-family: "Cairo", sans-serif;
+  font-weight: 900;
+  white-space: nowrap;
+  line-height: 1.1;
+  opacity: 0;
+  transform: scale(1.5);
+  animation: textZoomOut 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* الخط التزييني السفلي وحركته */
+.bottom-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: lineFromLeft 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  margin-top: 20px;
+}
+
+/* ==========================================================================
+   3. الشريط العلوي (Navbar / Header)
+========================================================================== */
+/* التنسيق الرئيسي لحاوية الشريط العلوي */
+.royal-header {
+  flex-wrap: nowrap !important;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 85px;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 5%;
+  z-index: 1000;
+  border-bottom: 3px solid var(--royal-gold);
+}
+
+/* زر فتح القائمة الجانبية (أيقونة القائمة) */
+.menu-trigger {
+  color: var(--royal-gold);
+  font-size: 2.7rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+  height: 100%;
+}
+
+/* تأثير مرور الماوس على زر فتح القائمة الجانبية */
+.menu-trigger:hover {
+  transform: scale(1.1);
+  color: #bf953f;
+}
+
+/* قائمة الروابط الداخلية في وسط الشريط العلوي */
+.internal-nav {
+  flex-shrink: 1;
+  min-width: 0;
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  font-size: clamp(0.3rem, 2vw, 1rem) !important;
+}
+
+/* الروابط الفردية داخل القائمة الداخلية */
+.internal-nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+/* تأثير مرور الماوس على روابط القائمة الداخلية */
+.internal-nav a:hover {
+  color: var(--royal-gold);
+}
+
+/* الجزء الأيسر من الشريط العلوي (يحتوي الشعار والاسم) */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* نص اسم النادي بجانب الشعار */
+.logo-text {
+  white-space: nowrap !important;
+  font-weight: 900;
+  color: #333;
+}
+
+/* صورة الشعار المصغرة */
+.mini-logo {
+  width: 50px;
+  height: auto;
+}
+
+/* ==========================================================================
+   4. القائمة الجانبية (Side Panel)
+========================================================================== */
+/* تنسيق النص المتدرج الذهبي (مستخدم في ترويسة القائمة وعناوين أخرى) */
+.gold-text {
+  background: var(--gold-grad) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  font-weight: 900;
+}
+
+/* الحاوية الرئيسية للقائمة الجانبية المنسدلة */
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 320px;
+  height: 100%;
+  background: var(--royal-white);
+  z-index: 2000;
+  transition: var(--transition);
+  border-left: 5px solid var(--royal-gold);
+  box-shadow: -10px 0 50px rgba(0, 0, 0, 0.1);
+}
+
+/* كلاس التفعيل الذي يظهر القائمة الجانبية في الشاشة */
+.side-panel.active {
+  right: 0;
+}
+
+/* الترويسة العلوية داخل القائمة الجانبية */
+.panel-header {
+  padding: 30px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+}
+
+/* زر إغلاق القائمة الجانبية (علامة X) */
+.close-btn {
+  font-size: 2rem;
+  color: var(--royal-gold);
+  cursor: pointer;
+  transition: transform 0.4s ease-in-out;
+}
+
+/* تأثير دوران زر الإغلاق عند مرور الماوس */
+.close-btn:hover {
+  transform: rotate(90deg);
+}
+
+/* حاوية قائمة الروابط الخارجية داخل القائمة الجانبية */
+.external-links {
+  list-style: none;
+  padding: 40px 30px;
+}
+
+/* عنصر القائمة (li) داخل الروابط الخارجية */
+.external-links li {
+  margin-bottom: 15px;
+  border-bottom: 1px solid #f9f9f9;
+  padding-bottom: 10px;
+  transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* تأثير مرور الماوس على عنصر القائمة الخارجية (إزاحة لليسار) */
+.external-links li:hover {
+  transform: translateX(-15px);
+}
+
+/* روابط الصفحات الخارجية داخل القائمة الجانبية */
+.external-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 900;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* الأيقونات المرافقة للروابط في القائمة الخارجية */
+.external-links a i {
+  color: var(--royal-gold);
+  width: 25px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   5. قسم البداية / الترحيب (Hero Section / #welcome)
+========================================================================== */
+/* الحاوية المركزية للمحتوى، مستخدمة في قسم الترحيب وفي الأقسام الأخرى */
+.royal-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* التنسيق الرئيسي لقسم الترحيب ليغطي الشاشة بالكامل */
+.hero-section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* الأيقونة الذهبية (التاج) في قسم الترحيب */
+.gold-icon {
+  font-size: 6rem;
+  color: #b38728;
+  margin-bottom: 20px;
+}
+
+/* تنسيق النص المتدرج الذهبي الكبير (العنوان الرئيسي) */
+.gold-gradient {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 900;
+}
+
+/* النص الفرعي أسفل العنوان في قسم الترحيب */
+.hero-sub {
+  font-size: 1.4rem;
+  color: #777;
+  font-weight: 700;
+}
+
+/* أنيميشن الطفو للأيقونة في الهيرو */
+.floating-crown {
+  animation: float 3s infinite ease-in-out;
+  margin-bottom: 20px;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+/* ==========================================================================
+   6. شريط الأخبار المتحرك (Ticker Strip)
+========================================================================== */
+/* حاوية شريط الأخبار التي تمنع خروج المحتوى عن الإطار */
+.ticker-strip {
+  width: 100%;
+  overflow: hidden;
+  border-top: 4px solid var(--royal-gold);
+}
+
+/* ==========================================================================
+   7. قسم الفيديو (Video Section / #video-section)
+========================================================================== */
+/* التنسيق العام للأقسام التي تحتوي على محتوى (كقسم الفيديو والأخبار) */
+.content-section {
+  padding: 100px 0;
+  width: 100%;
+}
+
+/* تسميات العناوين الجانبية للأقسام مع الخط الذهبي الرأسي */
+.section-title {
+  align-self: flex-start;
+  text-align: right;
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin: 40px 0 40px;
+  padding-right: 15px;
+  padding-top: 100px;
+  margin-top: -60px;
+  position: relative;
+  color: #333;
+}
+
+/* الخط الذهبي العمودي الصغير بجانب عنوان القسم */
+.section-title::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  width: 8px;
+  height: 55px;
+  background-color: var(--royal-gold);
+  border-radius: 4px;
+}
+
+/* إطار مشغل الفيديو */
+.video-frame {
+  width: 100%;
+  max-width: 1000px;
+  aspect-ratio: 16/9;
+  border: 12px solid #fff;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin-top: 40px;
+}
+
+/* ==========================================================================
+   8. قسم الأخبار (News Section / #news)
+========================================================================== */
+/* شبكة عرض كروت الأخبار */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  width: 100%;
+  margin-top: 50px;
+}
+
+/* بطاقة الخبر الواحد */
+.news-item {
+  background: #fff;
+  padding: 40px 25px;
+  border-radius: 20px;
+  border-bottom: 4px solid var(--royal-gold);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: 0.4s;
+  position: relative;
+}
+
+/* تأثير الارتفاع للأعلى عند مرور الماوس على بطاقة الخبر */
+.news-item:hover {
+  transform: translateY(-10px);
+}
+
+/* شارة الحالة (رسمي) الملتصقة بزاوية بطاقة الخبر */
+.badge-gold {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--gold-grad);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+/* ==========================================================================
+   9. التذييل (Footer)
+========================================================================== */
+.royal-footer-v2 {
+  background: linear-gradient(to top, #000, #111);
+  padding: 50px 5% 20px;
+  border-top: 5px solid var(--royal-gold);
+  color: #fff;
+}
+
+.footer-main-row {
+  display: flex;
+  justify-content: space-between; /* توزيع من الطرف للطرف */
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* شعار النادي */
+.footer-crest {
+  width: 80px;
+  filter: drop-shadow(0 0 10px rgba(197, 160, 89, 0.3));
+  margin-bottom: 10px;
+}
+
+/* الكلاس الذي يحتوي على كلمة "كن على اتصال" والأيقونات */
+.hub-title {
+  display: flex;
+  flex-direction: column; /* ترتيب العناصر تحت بعضها */
+  align-items: center; /* جعل كل شيء في السنتر */
+  justify-content: center;
+  text-align: center; /* لضمان توسيط النص */
+  width: 100%; /* ليأخذ العرض الكامل ويتوسط النص */
+}
+
+/* أيقونات التواصل الدائرية */
+.social-circles {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.social-circles a {
+  width: 45px;
+  height: 45px;
+  background: #222;
+  border: 1px solid var(--royal-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--royal-gold);
+  font-size: 1.2rem;
+  transition: 0.4s;
+  text-decoration: none;
+}
+
+.social-circles a:hover {
+  background: var(--royal-gold);
+  color: #000;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4);
+}
+
+/* توقيع المطور */
+.dev-name {
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  margin-top: 5px;
+  font-family: "Caveat", cursive !important;
+}
+
+/* --- تنسيق الجزء الذهبي GAHZER --- */
+.dev-name .gold-text {
+  font-family: "Caveat", cursive !important;
+  color: #c5a059 !important; /* اللون الذهبي الملكي */
+}
+
+
+
+.footer-copyright {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* --- تنسيق الإيميل الملكي --- */
+.email-link {
+  /* 1. حذف التنسيق الافتراضي المزعج */
+  color: #ffffff !important; /* لون أبيض ناصع */
+  text-decoration: none !important; /* حذف الخط الأزرق تحت النص */
+
+  /* 2. التموضع والحجم */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* مسافة بين الأيقونة والإيميل */
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-top: 10px;
+
+  /* 3. تأثيرات الحركة */
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  opacity: 0.9;
+}
+
+/* --- تأثير مرور الماوس (Hover) --- */
+.email-link:hover {
+  color: #c5a059 !important; /* يتغير للذهبي الملكي */
+  opacity: 1;
+  transform: translateY(-3px); /* يرتفع قليلاً للأعلى */
+  text-shadow: 0 5px 15px rgba(197, 160, 89, 0.3); /* توهج ذهبي خفيف */
+}
+
+/* --- تنسيق الأيقونة داخل الرابط --- */
+.email-link i {
+  color: #c5a059; /* الأيقونة دائماً ذهبية */
+  font-size: 1.2rem;
+  transition: 0.3s;
+}
+
+.email-link:hover i {
+  transform: rotate(-10deg) scale(1.1); /* الأيقونة تميل قليلاً وتكبر عند الحوم */
+}
+
+/* التجاوب للموبايل */
+@media (max-width: 768px) {
+  .footer-main-row {
+    flex-direction: column;
+    text-align: center;
+  }
+  .social-circles {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   10. حركات وتأثيرات عامة (Animations & Reveals)
+========================================================================== */
+/* كلاس الإخفاء الأولي للعناصر المراد إظهارها عند التمرير */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s ease;
+}
+
+/* الكلاس المفعل لظهور العنصر بسلاسة */
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* حركة رسم الخط المتجه من اليمين (للشاشة الافتتاحية) */
+@keyframes lineFromRight {
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* حركة رسم الخط المتجه من اليسار (للشاشة الافتتاحية) */
+@keyframes lineFromLeft {
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* حركة تصغير وإظهار النص الترحيبي (للشاشة الافتتاحية) */
+@keyframes textZoomOut {
+  0% {
+    opacity: 0;
+    transform: scale(1.5);
+    filter: blur(10px);
+  }
+  40% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   11. تنسيقات خاصة للموبايل
+========================================================================== */
+@media screen and (max-width: 768px) {
+  /* 1. إخفاء الروابط السريعة بالكامل */
+  .internal-nav {
+    display: none !important;
+  }
+
+  /* 2. تصغير ارتفاع النافبار ليوفر مساحة */
+  .royal-header {
+    height: 65px; /* تقليل الارتفاع من 85 إلى 65 */
+    padding: 0 4%;
+  }
+
+  /* 3. تصغير شعار ريال مدريد */
+  .mini-logo {
+    width: 35px; /* تصغير الشعار ليكون متناسقاً */
+  }
+
+  /* 4. تصغير حجم النص بجانب الشعار */
+  .logo-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* 5. ضبط مسافات المنيو لتكون مريحة لليد */
+  .menu-trigger {
+    font-size: 2rem;
+  }
+}

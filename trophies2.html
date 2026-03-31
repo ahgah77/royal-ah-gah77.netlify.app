@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تفاصيل الكأس | ريال مدريد</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="trophies2.css" />
+  </head>
+  <body>
+    <div class="profile-container">
+      <a href="trophies.html" class="back-btn"
+        ><i class="fa-solid fa-chevron-right"></i> العودة لخزانة الألقاب</a
+      >
+
+      <div class="main-profile-card">
+        <div class="massive-number" id="t-number">--</div>
+
+        <div class="profile-header">
+          <div class="image-box">
+            <img id="t-img" src="" alt="Trophy" class="hero-image" />
+          </div>
+
+          <div class="name-box">
+            <h1 id="t-name" class="gold-gradient">جارٍ التحميل...</h1>
+            <h3 id="t-subtitle">الوصف</h3>
+          </div>
+        </div>
+
+        <div class="data-grid">
+          <div class="data-box">
+            <span>سنة التأسيس (أول لقب)</span>
+            <p id="t-first">-</p>
+          </div>
+          <div class="data-box">
+            <span>آخر تتويج</span>
+            <p id="t-last">-</p>
+          </div>
+          <div class="data-box">
+            <span>الهداف التاريخي</span>
+            <p id="t-scorer">-</p>
+          </div>
+          <div class="data-box">
+            <span>المدرب الأكثر فوزاً</span>
+            <p id="t-coach">-</p>
+          </div>
+        </div>
+
+        <div class="bio-section">
+          <h4>
+            <i
+              class="fa-solid fa-book-journal-whills"
+              style="color: var(--gold)"
+            ></i>
+            الإرث الملكي
+          </h4>
+          <p id="t-bio"></p>
+        </div>
+
+        <div class="performance-section">
+          <h4>
+            <i class="fa-solid fa-chart-pie" style="color: var(--gold)"></i>
+            أرقام السيطرة
+          </h4>
+          <div class="skills-grid" id="trophy-records">
+            <div class="skill-item">
+              <span>نسبة الفوز في النهائيات</span>
+              <div class="skill-bar">
+                <div class="fill" id="fill-win"></div>
+                <span class="skill-val" id="val-win"></span>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span>القوة الهجومية (معدل الأهداف)</span>
+              <div class="skill-bar">
+                <div class="fill" id="fill-goal"></div>
+                <span class="skill-val" id="val-goal"></span>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span>الصلابة الدفاعية (كلين شيت)</span>
+              <div class="skill-bar">
+                <div class="fill" id="fill-clean"></div>
+                <span class="skill-val" id="val-clean"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="trophies2.js"></script>
+  </body>
+</html>
+
+

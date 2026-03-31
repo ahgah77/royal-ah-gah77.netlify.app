@@ -1,0 +1,175 @@
+/* =========================================
+   1. الإعدادات الأساسية والخطوط 
+   (تهيئ الصفحة وتحدد المظهر العام)
+========================================= */
+
+/* استدعاء خط "Cairo" لدعم اللغة العربية بشكل ملكي احترافي */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap");
+
+/* تصفير الهوامش وتوحيد الخط لكل عناصر الصفحة */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Cairo", sans-serif;
+}
+
+/* تنسيق جسم الصفحة: تحديد الخلفية وتوسيط محتوى التحقق في الشاشة */
+body {
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* =========================================
+   2. الحاوية الرئيسية (Forgot Container)
+   (الصندوق الأبيض الذي يضم نموذج إدخال الرمز)
+========================================= */
+
+/* تنسيق الحاوية: الظل الخفيف، الحواف الدائرية، وأقصى عرض مسموح به */
+.forgot-container {
+  background-color: #ffffff;
+  padding: 40px 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+/* =========================================
+   3. العناصر العلوية (Logo & Headers)
+   (الشعار، العنوان، والنص التوضيحي)
+========================================= */
+
+/* تنسيق شعار ريال مدريد والمسافة أسفله */
+.logo {
+  width: 75px;
+  margin-bottom: 20px;
+}
+
+/* تنسيق العنوان الرئيسي "تحقق من الرمز" باللون الذهبي */
+h1 {
+  color: #b38728;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+/* تنسيق النص الذي يخبر المستخدم بالتحقق من بريده الإلكتروني */
+p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* =========================================
+   4. مربعات إدخال الرمز (Code Inputs)
+   (تنسيق الخانات الستة وحركات التفاعل)
+========================================= */
+
+/* حاوية مربعات الإدخال: ترتيبها من اليسار لليمين (LTR) وضبط المسافات بينها */
+.code-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 30px;
+  direction: ltr; /* مهم جداً لترتيب الأرقام */
+}
+
+/* تنسيق كل مربع إدخال رقم: الشكل الملكي، الحواف، واللون الذهبي للأرقام */
+.code-inputs input {
+  width: 42px;
+  height: 58px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  border: 2px solid #e0e0e0;
+  border-radius: 20px 10px;
+  color: #c5a059;
+  background: #fff;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+/* تأثير التوهج والارتفاع للأعلى عند الضغط على المربع (Focus) */
+.code-inputs input:focus {
+  border-color: #c5a059;
+  box-shadow: 0 0 10px rgba(197, 160, 89, 0.2);
+  transform: translateY(-3px);
+}
+
+/* حالة الخطأ: تلوين المربع بالأحمر عند ترك خانة فارغة أو إدخال خاطئ */
+.code-inputs input.error {
+  border-color: #ff4d4d;
+  background-color: #fff9f9;
+}
+
+/* =========================================
+   5. الأزرار والروابط السفلية (Buttons & Links)
+   (زر التأكيد، إعادة الإرسال، ورابط الرجوع)
+========================================= */
+
+/* تنسيق الزر الرئيسي: الحواف الانسيابية، اللون الذهبي، وظل الفخامة */
+.main-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: #b38728;
+  color: #ffffff;
+  border: none;
+  border-radius: 50px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* تأثير تمرير الماوس على الزر: تعميق اللون وحركة بسيطة للأعلى */
+.main-btn:hover {
+  background-color: #a68543;
+  box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+  transform: translateY(-2px);
+}
+
+/* حاوية نص "لم يصلك الرمز؟" أسفل الزر */
+.resend-container {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #888;
+}
+
+/* تنسيق رابط "إعادة إرسال" باللون الذهبي العريض */
+.resend-link {
+  color: #c5a059;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* تنسيق رابط "الرجوع لتعديل البريد" في نهاية الصفحة */
+.back-link {
+  display: block;
+  margin-top: 25px;
+  color: #bbb;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+/* =========================================
+   6. التجاوب مع الهواتف (Responsive)
+   (تعديلات للشاشات الصغيرة جداً)
+========================================= */
+
+/* تصغير حجم المربعات والمسافات لتناسب الشاشات الأقل من 380 بكسل */
+@media (max-width: 380px) {
+  .code-inputs {
+    gap: 5px;
+  }
+  .code-inputs input {
+    width: 35px;
+    height: 50px;
+    font-size: 18px;
+  }
+}

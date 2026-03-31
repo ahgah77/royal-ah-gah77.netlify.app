@@ -1,0 +1,158 @@
+/* =========================================
+   1. الإعدادات العامة والخطوط
+   (تهيئ الصفحة وتحدد الهوية البصرية)
+========================================= */
+
+/* استدعاء خط "Cairo" لضمان ظهور النصوص العربية بشكل ملكي */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap");
+
+/* تصفير الهوامش وتوحيد الخط لكل عناصر الصفحة */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Cairo", sans-serif;
+}
+
+/* تنسيق جسم الصفحة: تحديد لون الخلفية وتوسيط محتوى النجاح في منتصف الشاشة */
+body {
+  background-color: #f4f4f4; /* خلفية هادئة لبروز اللون الأبيض والذهبي */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* =========================================
+   2. الحاوية الرئيسية (Success Container)
+   (الصندوق الأبيض الذي يحتوي على رسالة النجاح)
+========================================= */
+
+/* تنسيق الحاوية البيضاء: الحواف الدائرية، الظل الناعم، وأنيميشن الظهور للأعلى */
+.success-container {
+  background-color: #ffffff;
+  padding: 45px 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  animation: slideUp 0.6s ease-out forwards; /* أنيميشن الظهور الانسيابي */
+}
+
+/* =========================================
+   3. أنيميشن علامة الصح (Checkmark Animation)
+   (تنسيق وحركة علامة التأكيد الفخمة)
+========================================= */
+
+/* حاوية علامة الصح لضمان توسيط الرسم المتجهي (SVG) داخل الصندوق */
+.checkmark-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+/* تنسيق شكل علامة الصح (الدائرة واللون الذهبي) وسمك الخط */
+.checkmark {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 3;
+  stroke: #c5a059; /* لون ذهبي ملكي */
+  stroke-miterlimit: 10;
+  animation: scale 0.3s ease-in-out 0.8s both; /* حركة نبض بسيطة بعد الرسم */
+}
+
+/* تنسيق الدائرة المحيطة بالعلامة وتأثير رسمها التدريجي (Stroke) */
+.checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 3;
+  stroke: #c5a059;
+  fill: none;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+/* تنسيق خط "الصح" الداخلي وتأثير رسمه بعد اكتمال الدائرة مباشرة */
+.checkmark-check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.7s forwards;
+}
+
+/* =========================================
+   4. النصوص والعناوين (Headers & Text)
+   (عنوان النجاح والفقرة الترحيبية)
+========================================= */
+
+/* تنسيق عنوان "تم إنشاء الحساب" باللون الذهبي الملكي */
+h1 {
+  color: #b38728;
+  font-size: 22px;
+  margin-top: 20px;
+}
+
+/* تنسيق الفقرة الترحيبية بمسافات مريحة للقراءة */
+p {
+  color: #666;
+  font-size: 14px;
+  margin: 15px 0 30px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   5. الأزرار والحركات النهائية (Buttons & Animations)
+   (زر المتابعة وتعريف حركات الـ Keyframes)
+========================================= */
+
+/* تنسيق الزر الرئيسي: الحواف الملكية، اللون الذهبي، وتأثير الارتفاع عند اللمس */
+.main-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #b38728;
+  border-radius: 50px 30px; /* تصميم الحواف المعتمد في كامل المشروع */
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* تأثير تمرير الماوس على الزر: تغيير درجة اللون ورفعه للأعلى */
+.main-btn:hover {
+  background-color: #a68543;
+  transform: translateY(-4px);
+}
+
+/* تعريف أنيميشن الرسم (Stroke) للدائرة وخط الصح */
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* تعريف أنيميشن التكبير والنبض للعلامة */
+@keyframes scale {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+
+/* تعريف أنيميشن ظهور الحاوية البيضاء تدريجياً من الأسفل */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

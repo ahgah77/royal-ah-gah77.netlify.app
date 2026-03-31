@@ -1,0 +1,173 @@
+/* =========================================
+   1. الإعدادات الأساسية والخطوط
+   (تهيئ الصفحة لاستقبال التصميم)
+========================================= */
+
+/* استدعاء خط "Cairo" من جوجل فونتس لدعم العربية بشكل احترافي */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap");
+
+/* تصفير الإعدادات الافتراضية وتطبيق الخط العربي على جميع عناصر الصفحة */
+* {
+  box-sizing: border-box;
+  font-family: "Cairo", sans-serif;
+}
+
+/* تنسيق جسم الصفحة: تحديد الخلفية وتوسيط محتوى الاستعادة في منتصف الشاشة */
+body {
+  background-color: #f9f9f9; /* أبيض ملكي فاتح مريح للعين */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px; /* مسافة أمان للشاشات الصغيرة */
+}
+
+/* =========================================
+   2. الحاوية الرئيسية (Forgot Container)
+   (الصندوق الأبيض الذي يحتوي على نموذج الاستعادة)
+========================================= */
+
+/* تنسيق الحاوية البيضاء: الظل، الحواف الدائرية، وأقصى عرض مسموح به */
+.forgot-container {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 450px; /* لن تزيد عن هذا الحجم في الشاشات الكبيرة */
+  text-align: center;
+}
+
+/* =========================================
+   3. العناصر العلوية (Logo & Headers)
+   (الشعار، العنوان، والنص التوضيحي)
+========================================= */
+
+/* تنسيق شعار ريال مدريد وتحديد حجمه والمسافة أسفله */
+.logo {
+  width: 80px;
+  margin-bottom: 20px;
+}
+
+/* تنسيق العنوان الرئيسي "نسيت كلمة المرور؟" باللون الذهبي الملكي */
+h1 {
+  color: #b38728; /* ذهبي ملكي */
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+/* تنسيق الفقرة النصية التي تشرح للمستخدم ما يجب عليه فعله */
+p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   4. حقول الإدخال الذكية (Input Group)
+   (تنسيق الحقل الذي يرتفع فيه النص للأعلى)
+========================================= */
+
+/* حاوية حقل الإدخال لضبط التموضع النسبي للنص التوضيحي (Label) */
+.input-group {
+  position: relative;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+/* تنسيق حقل الإدخال: الحواف الانسيابية، اللون الذهبي للكتابة، والشفافية */
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 50px 30px;
+  outline: none;
+  background: transparent;
+  color: #c5a059; /* الكتابة بالذهبي كما طلبت */
+  text-align: right;
+  font-weight: bold;
+}
+
+/* تنسيق الكلمة التوضيحية (البريد الإلكتروني) لتكون داخل الحقل وبخلفية بيضاء */
+.input-group label {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  background-color: #ffffff;
+  padding: 0 5px;
+  transition: 0.4s ease;
+  pointer-events: none;
+}
+
+/* تأثير الحركة: رفع النص للأعلى وتصغير حجمه عند النقر أو الكتابة في الحقل */
+.input-group input:focus + label,
+.input-group input:valid + label {
+  top: 0;
+  font-size: 12px;
+  color: #c5a059;
+}
+
+/* تغيير لون إطار الحقل للذهبي عند التفاعل معه */
+.input-group input:focus {
+  border-color: #c5a059;
+}
+
+/* =========================================
+   5. الأزرار والروابط السفلية (Buttons & Links)
+   (زر الإرسال ورابط العودة)
+========================================= */
+
+/* تنسيق الزر الرئيسي: اللون الذهبي، الحواف الملكية، وتأثير الضغط */
+.main-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #b38728;
+  color: #fff;
+  border: none;
+  border-radius: 50px 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+/* تأثير تمرير الماوس على الزر: تغيير بسيط في الدرجة وتحريك الزر للأعلى قليلاً */
+.main-btn:hover {
+  background-color: #a68543;
+  transform: translateY(-2px);
+}
+
+/* تنسيق رابط العودة لتسجيل الدخول الموجود في أسفل النموذج */
+.back-link {
+  display: block;
+  margin-top: 20px;
+  color: #888;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+/* تأثير تمرير الماوس على رابط العودة ليتحول للون الذهبي */
+.back-link:hover {
+  color: #c5a059;
+}
+
+/* =========================================
+   6. التجاوب مع الشاشات (Responsive Design)
+   (تعديلات خاصة للهواتف لضمان ظهور الصفحة بشكل مثالي)
+========================================= */
+
+/* ميديا كويري لضمان التجاوب 100% مع الهواتف الصغيرة وتصغير الخطوط والحواف */
+@media (max-width: 480px) {
+  /* تقليل المسافات الداخلية للحاوية لتناسب الشاشات الضيقة */
+  .forgot-container {
+    padding: 30px 20px;
+  }
+  /* تصغير حجم عنوان الصفحة في الهواتف */
+  h1 {
+    font-size: 20px;
+  }
+}
